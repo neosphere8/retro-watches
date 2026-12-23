@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "apps": {
-    "path": "app",
+    "path": "app/",
     "manifest": "app.json",
     "mguHmi": ["ID7"],
     "build": {
