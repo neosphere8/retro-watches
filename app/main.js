@@ -94,11 +94,9 @@ mgu.run({
     async start(ctx) {
         const { ui, settings, log } = ctx;
 
-        const lang = String(ctx.lang || ctx.language || '').toLowerCase();
-        const isRu = lang.indexOf('ru') !== -1;
-
         let watchIdx = Number(settings.get('watchIdx') || 0) % WATCHES.length;
-        let showDate = settings.get('showDate') === true;
+        // При старте визуальный чекбокс в MGU всегда снят (false), поэтому синхронизируем с ним
+        let showDate = false;
 
         let baseLayer = null;
         let curSegments = null;
@@ -148,15 +146,12 @@ mgu.run({
 
         loadWatch(watchIdx);
 
-        // Применяем локализованные подписи и состояние чекбокса
+        // Устанавливаем русские названия советских часов и подпись чекбокса
         try {
-            if (isRu) {
-                if (ui.title) ui.title('MAIN', 'Выбор часов');
-                ui.text('BTN_WATCH_0', WATCHES[0].titleRu);
-                ui.text('BTN_WATCH_1', WATCHES[1].titleRu);
-                ui.text('CHK_DATE', 'Показывать дату');
-            }
-            if (ui.check) ui.check('CHK_DATE', showDate);
+            if (ui.title) ui.title('MAIN', 'Выбор часов');
+            ui.text('BTN_WATCH_0', WATCHES[0].titleRu);
+            ui.text('BTN_WATCH_1', WATCHES[1].titleRu);
+            ui.text('CHK_DATE', 'Показывать дату');
         } catch (e) {}
 
         WATCHES.forEach((w, idx) => {
@@ -169,14 +164,17 @@ mgu.run({
         });
 
         try {
-            const toggleDate = (val) => {
-                showDate = typeof val === 'boolean' ? val : !showDate;
-                settings.set('showDate', showDate);
-                if (ui.check) ui.check('CHK_DATE', showDate);
+            ui.onClick('CHK_DATE', () => {
+                showDate = !showDate;
                 lastRenderKey = '';
-            };
-            if (ui.onCheck) ui.onCheck('CHK_DATE', toggleDate);
-            else ui.onClick('CHK_DATE', () => toggleDate());
+            });
+            if (ui.onCheck) {
+                ui.onCheck('CHK_DATE', (val) => {
+                    // В MGU onCheck может передавать новое или старое состояние — синхронизируем с ui.checked если есть
+                    if (typeof val === 'boolean') showDate = val;
+                    lastRenderKey = '';
+                });
+            }
         } catch (e) {}
         function drawDigit(cv, prefix, ch) {
             const mask = DIGITS[ch] || DIGITS[' '];

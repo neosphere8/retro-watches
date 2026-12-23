@@ -5,13 +5,13 @@
   "texts": {
     "ru-RU": {
       "title": "Выбор часов",
-      "description": "Виджет советских электронных часов для BMW iDrive",
+      "description": "Виджет советских часов Электроника для BMW iDrive",
       "BTN_WATCH_0": "Электроника 5-29367",
       "BTN_WATCH_1": "Электроника 59",
       "CHK_DATE": "Показывать дату"
     }
   },
-  "version": "1.4.0",
+  "version": "1.4.4",
   "vendor": "custom",
   "loggingId": "RW01",
   "maxDiskUsage": 10242880,
