@@ -3,18 +3,6 @@
   "apps": {
     "path": "app/*",
     "manifest": "app.json",
-    "mguHmi": ["ID7"],
-    "build": {
-      "python": "kit/tools/build.py",
-      "args": ["{id}"],
-      "sdk": "oap-sdk",
-      "output": "dist/{id}@{version}.tgz"
-    }
-  },
-  "tools": {
-    "path": "tools/*",
-    "manifest": "component.json",
-    "mguHmi": ["ID7"],
-    "artifact": "dist/{id}@{version}.tgz"
+    "mguHmi": ["ID7", "ID8"]
   }
 }
